@@ -2,7 +2,7 @@
 namespace WhatEverYouWant;
 use Eleanor\Classes\Output, Eleanor\Assign;
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
 /** Just a container to make variable $Db like superglobal */
 class Core extends \Eleanor\Library
@@ -12,7 +12,7 @@ class Core extends \Eleanor\Library
 }
 
 //Delayed object creation
-Assign::For(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database'));
+Assign::Bind(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database'));
 
 Output::SendHeaders(Output::TEXT,200,0);
 

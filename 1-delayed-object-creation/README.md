@@ -24,7 +24,7 @@ class Core extends Eleanor\Library
 	public static null|Eleanor\Assign|\MySQLi $Db;
 }
 
-Assign::For(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database');
+\Eleanor\Assign::Bind(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database'));
 ```
 Variable `$Db` is wrapped in class `Core` just for super global availability. And now as you might guess, the `\MySQLi` object will be assigned to the static variable `Core::$Db` no sooner than it is truly needed.  
 
@@ -55,6 +55,6 @@ class Core extends Eleanor\Library
 	public static null|Eleanor\Assign|\MySQLi $Db;
 }
 
-Assign::For(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database');
+\Eleanor\Assign::Bind(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database'));
 ```
 Переменная `$Db` обёрнута в класс `Core` только для придания её суперглобальной доступности. И теперь, как можно догадаться, объект `\MySQLi` будет присвоен статической переменной `Core::$Db` не ранее, чем он реально понадобится.  

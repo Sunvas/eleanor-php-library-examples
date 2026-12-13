@@ -2,9 +2,9 @@
 namespace WhatEverYouWant;
 use Eleanor\Classes\Output;
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
-$T=new \Eleanor\Classes\Template('./files/');
+$T=new \Eleanor\Classes\Template(__DIR__.'/files/');
 
 $content=$T->head(['title'=>'Head title'])
 	->header(['title'=>'Header title'])

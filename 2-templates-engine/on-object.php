@@ -2,9 +2,9 @@
 namespace WhatEverYouWant;
 use Eleanor\Classes\Output;
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
-$T=new \Eleanor\Classes\Template('./templates/object.php');
+$T=new \Eleanor\Classes\Template(__DIR__.'/templates/object.php');
 
 $content=$T->head('Head title')
 	->header('Header title')

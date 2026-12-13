@@ -2,7 +2,7 @@
 namespace WhatEverYouWant;
 use Eleanor\Classes\Output;
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
 $date=date('Y-m-d H:i:s');
 

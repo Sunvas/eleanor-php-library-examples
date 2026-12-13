@@ -2,7 +2,7 @@
 In short, the simplest example of using the library is:
 ```
 <?php
-include './library/core.php';
+require __DIR__.'/library/core.php';
 echo 'Fuck';
 ```
 
@@ -10,7 +10,7 @@ And you may ask why the fuck I need this library? Well, at least if you make a m
 
 ```
 <?php
-include './library/core.php';
+require __DIR__.'/library/core.php';
 CallMissedFunction();
 echo 'Fuck';
 ```
@@ -23,14 +23,14 @@ See more examples in `.php` files. I hope even a dumbass can figure it out.
 Простейший пример использования библиотеки укладывается в 3 строки:
 ```
 <?php
-include './library/core.php';
+require __DIR__.'/library/core.php';
 echo 'Fuck!';
 ```
 И можно спросить, а нахуя нужна эта библиотека? Ну, как минимум, если в код вкрадётся ошибка, библиотека подскажет проблемное место:
 
 ```
 <?php
-include './library/core.php';
+require __DIR__.'/library/core.php';
 CallMissedFunction();
 echo 'Fuck';
 ```

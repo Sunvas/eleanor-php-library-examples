@@ -2,11 +2,11 @@
 namespace WhatEverYouWant;
 use Eleanor\Classes\Output;
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
 $T=new \Eleanor\Classes\Template([
-	'./templates/object.php',
-	'./templates/array.php',
+	__DIR__.'/templates/object.php',
+	__DIR__.'/templates/array.php',
 
 	['nl'=>PHP_EOL.PHP_EOL]//Direct
 ]);

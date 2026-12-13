@@ -2,19 +2,18 @@
 namespace WhatEverYouWant;
 use Eleanor\Classes\Output;
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
-//The condition will be the time of the last modification.
-$etag=(string)filemtime(__FILE__);
+//Use the file modification time as the validator for this example.
+$modified=filemtime(__FILE__);
+$etag=(string)$modified;
 
-//If current $etag matches, user's cache is up to date
-if(Output::ReturnCache($etag))
-	return 1;
-
-$date=date('Y-m-d H:i:s');
-
-//Passing $etag as the condition to the user's browser
+//Send the ETag on both the 200 and 304 responses.
 Output::SendHeaders(Output::HTML,200,$etag);
+if(Output::Return304($etag))
+	return;
+
+$date=gmdate('Y-m-d H:i:s',$modified);
 echo<<<HTML
 <!doctype html>
 <html lang="en">
@@ -25,7 +24,7 @@ echo<<<HTML
 </head>
 <body>
 	<h1>Conditional cache</h1>
-	<p>This page will be cached on your browser until this file is modified. Current date on server: {$date}</p>
+	<p>The browser can revalidate its cached copy with the ETag. Last modified: {$date} UTC.</p>
 </body>
 </html>
 HTML;

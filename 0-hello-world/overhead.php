@@ -4,7 +4,7 @@ use Eleanor\Classes\Output;
 
 define('START',hrtime(true));
 
-include './library/core.php';
+require __DIR__.'/library/core.php';
 
 Output::SendHeaders(Output::HTML,200,0);
 
