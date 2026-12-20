@@ -1,43 +1,44 @@
 <?php
 return new class {
-	function head(string$title):string
+	function head(string$title,...$d):string
 	{
+		$title=\htmlspecialchars($title);
+		$site=\htmlspecialchars($d['site'] ?? 'Eleanor PHP Library');
+
 		return<<<HTML
 <!doctype html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>{$title} :: Object template demo</title>
+	<title>$title · Object template · $site</title>
 </head>
 HTML;
 	}
 
-	function header(string$title):string
+	function header(string$title,...$d):string
 	{
+		$title=\htmlspecialchars($title);
+
 		return<<<HTML
 <body>
 	<header>
-		<h1>{$title} - Object template demo</h1>
+		<h1>$title — Object template</h1>
 	</header>
 HTML;
 	}
 
-	function main(string$content):string
+	function main(string$content,...$d):string
 	{
-		return<<<HTML
-<main>{$content}</main>
-HTML;
+		return "<main>$content</main>";
 	}
 
-	function footer(string$content):string
+	function footer(string$content,...$d):string
 	{
-		return<<<HTML
-<footer>{$content}</footer>
-HTML;
+		return '<footer>'.\htmlspecialchars($content).' — Object template</footer>';
 	}
 
-	function foot():string
+	function foot(...$d):string
 	{
 		return<<<'HTML'
 </body>

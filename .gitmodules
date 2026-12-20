@@ -1,0 +1,4 @@
+[submodule "library"]
+	path = library
+	url = https://github.com/Sunvas/eleanor-php-library.git
+	branch = main

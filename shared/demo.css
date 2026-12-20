@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:#19352f;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(90%,54rem);margin:clamp(1.5rem,5vw,4rem) auto}
+a{color:#086552;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+.topbar,nav{display:flex;align-items:center;gap:.5rem}
+.topbar{justify-content:space-between;font-size:.95rem;font-weight:650}
+nav a,.button{display:inline-block;padding:.45rem .7rem;border-radius:.4rem;text-decoration:none}
+nav a.active,.button{background:#115343;color:white}
+nav a:hover,.button:hover{background:#173830;color:white}
+.button{padding:.65rem 1.1rem}
+h1,h2{line-height:1.15;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,6vw,3.8rem);margin:1em 0 .55em}
+h2{font-size:1.3rem;margin:0 0 .6rem}
+p{max-width:60ch}
+code,time{font:1em/1.5 ui-monospace,monospace;letter-spacing:normal}
+section{margin-top:1rem;padding:clamp(1rem,3vw,2rem);background:white;border:1px solid #d6e0d9;border-radius:.75rem}
+section h2 code{color:#086552}
+dl{display:grid;grid-template-columns:1fr auto;gap:.65rem;padding:1rem 0;border-block:1px solid #d6e0d9}
+dt{overflow-wrap:anywhere}
+dd{margin:0;color:#086552;font-weight:700}
+.examples{list-style:none;padding:0;counter-reset:example -1}
+.examples li{position:relative;padding:1.35rem 0 1.35rem 3rem;border-top:1px solid #ccd8d1;counter-increment:example;color:#4d635c}
+.examples li::before{content:counter(example,decimal-leading-zero);position:absolute;left:0;top:1.5rem;font:1rem monospace;color:#086552}
+.examples h2{margin-bottom:.35rem}
+.examples h2 a{color:#19352f;text-decoration:none}
+.examples h2 a:hover{text-decoration:underline}
+.examples li>a{display:inline-block;margin-right:.65rem}
+.enroll{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));align-items:start;gap:1.5rem}
+.enroll canvas{max-width:100%;height:auto}
+.enroll details{overflow-wrap:anywhere}
+.enroll summary,.enroll button{cursor:pointer}
+.enroll form{align-self:center}
+.enroll form div{display:flex;gap:.5rem;margin:.45rem 0 1rem}
+.enroll input{min-width:0;width:9em;font:1.2rem monospace;letter-spacing:.2em;text-align:center;border:1px solid #79988d;border-radius:.4rem}
+.enroll button{font:inherit;border:0}
+.enroll button[value=reset]{background:none;color:#086552;text-decoration:underline;text-underline-offset:.2em;padding:0}
+#result{font-weight:700}
+p,dd{overflow-wrap:anywhere}
+@media(max-width:32rem){
+	dl{grid-template-columns:1fr;gap:.15rem}
+	dd+dt{margin-top:.7rem}
+}

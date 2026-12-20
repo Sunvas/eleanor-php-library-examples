@@ -1,29 +1,34 @@
 <?php
 return[
-	'head'=>fn(string$title)=><<<HTML
+	'head'=>function(string$title,...$d):string{
+		$title=\htmlspecialchars($title);
+		$site=\htmlspecialchars($d['site'] ?? 'Eleanor PHP Library');
+
+		return<<<HTML
 <!doctype html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>{$title} :: Array template demo</title>
+	<title>$title · Array template · $site</title>
 </head>
-HTML,
+HTML;
+	},
 
-	'header2'=>fn(string$title)=><<<HTML
+	'header'=>function(string$title,...$d):string{
+		$title=\htmlspecialchars($title);
+
+		return<<<HTML
 <body>
 	<header>
-		<h1>{$title} - Array template demo</h1>
+		<h1>$title — Array template</h1>
 	</header>
-HTML,
+HTML;
+	},
 
-	'main'=>fn(string$content)=><<<HTML
-<main>{$content}</main>
-HTML,
+	'main'=>fn(string$content,...$d)=>"<main>$content</main>",
 
-	'footer'=>fn(string$content)=><<<HTML
-<footer>{$content}</footer>
-HTML,
+	'footer'=>fn(string$content,...$d)=>'<footer>'.\htmlspecialchars($content).' — Array template</footer>',
 
 	'foot'=><<<'HTML'
 </body>

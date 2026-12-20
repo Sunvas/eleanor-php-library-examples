@@ -1,13 +1,15 @@
 <?php
 namespace WhatEverYouWant;
-use Eleanor\Classes\Output;
 
-require __DIR__.'/library/core.php';
+use Eleanor\Classes\{Output,Template};
 
-$T=new \Eleanor\Classes\Template(__DIR__.'/templates/array.php');
+require \dirname(__DIR__).'/library/core.php';
 
-$content=$T->head('Head title')
-	->header2('Header title')
+$T=new Template(__DIR__.'/templates/array.php');
+$T['site']='Eleanor PHP Library';
+
+$content=$T->head('Eleanor & PHP')
+	->header('Template engine')
 	->main('<p>Main content</p>')
 	->footer('Footer content')
 	->foot();

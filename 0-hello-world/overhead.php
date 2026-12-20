@@ -1,27 +1,29 @@
 <?php
 namespace WhatEverYouWant;
+
 use Eleanor\Classes\Output;
 
-define('START',hrtime(true));
+$memory=\memory_get_usage();
+$start=\hrtime(true);
 
-require __DIR__.'/library/core.php';
+require \dirname(__DIR__).'/library/core.php';
+
+$elapsed=\hrtime(true)-$start;
+$memory=\memory_get_usage()-$memory;
 
 Output::SendHeaders(Output::HTML,200,0);
-
-$overhead=hrtime(true)-START;
-$memory=memory_get_peak_usage(false);
-
 echo<<<HTML
 <!doctype html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Overhead :: Eleanor PHP Library demo</title>
+	<title>Overhead · Eleanor PHP Library</title>
 </head>
 <body>
-	<h1>Overhead</h1>
-	<p>It took <b>{$overhead}</b> nanoseconds and <b>{$memory}</b> bytes of memory to generate this page with Eleanor PHP Library.</p>
+	<h1>Loading Eleanor PHP Library</h1>
+	<p>Load time <b>$elapsed ns</b></p>
+	<p>Change in PHP memory usage <b>$memory bytes</b></p>
 </body>
 </html>
 HTML;

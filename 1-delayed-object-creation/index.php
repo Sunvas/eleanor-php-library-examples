@@ -1,21 +1,37 @@
 <?php
 namespace WhatEverYouWant;
-use Eleanor\Classes\Output, Eleanor\Assign;
 
-require __DIR__.'/library/core.php';
+use Eleanor\Assign;
+use Eleanor\Classes\Output;
 
-/** Just a container to make variable $Db like superglobal */
-class Core extends \Eleanor\Library
+require \dirname(__DIR__).'/library/core.php';
+
+$calls=0;
+$Report=null;
+
+# Pass the order amounts to the deferred calculation.
+Assign::Bind($Report,function(array$orders)use(&$calls):object{
+	$calls++;
+
+	return (object)[
+		'count'=>\count($orders),
+		'total'=>\array_sum($orders)
+	];
+},[12,18,24]);
+
+$steps=[$calls];
+$open=($_GET['report'] ?? '')==='1';
+
+if($open)
 {
-	/** @var null|Assign|\MySQLi */
-	public static null|Assign|\MySQLi $Db;
+	$count=$Report->count;
+	$steps[]=$calls;
+
+	$total=$Report->total;
+	$steps[]=$calls;
 }
 
-//Delayed object creation
-Assign::Bind(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database'));
+$ru=($_GET['lang'] ?? '')==='ru';
 
-Output::SendHeaders(Output::TEXT,200,0);
-
-echo Core::$Db::class,PHP_EOL,//Outputs Eleanor\Assign
-	Core::$Db->server_version,PHP_EOL,//Outputs version on MySQL server
-	Core::$Db::class,PHP_EOL;//Outputs mysqli
+Output::SendHeaders(Output::HTML,200,0);
+require __DIR__.'/page.php';

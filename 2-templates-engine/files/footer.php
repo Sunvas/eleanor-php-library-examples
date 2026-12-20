@@ -1,1 +1,1 @@
-<footer><?=$content?></footer>
+<footer><?=\htmlspecialchars($content)?> — File template</footer>

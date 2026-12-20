@@ -1,29 +1,21 @@
 [Русская версия](README.ru.md)
 
-# Delayed object creation
+# Create an object on demand
 
-A perfect example of shit-code is when connection to MySQL database being established during engine initialization (after reading configs):
-```php$db=new \MySQLi('localhost','user','password','database');
-```
-When real usage of created object happens somewhere in controllers. This shitty approach is entirely flawed because:
-1. Connection is being established whether it is truly needed or not. Fucking unnecessary overhead!
-2. It is impossible to use the assigned variable directly in a function or method. Yeah, you can make it global or pass it as a param or use a dependency injection. But such crutches only litter and uglify the code. Abomination!
+Start [the local server](../README.md#run-locally). Both examples use `Assign::Bind()`. It puts a proxy in a variable. The first property read runs the closure and replaces the proxy in that same variable with the new object.
 
-Smarter shit-coders create a sophisticated "factory" like:
-```phpfunction CreateOrGetMySqliObject():\MySQLi
-{
-    //...
-}
-```
-Despite it mitigates flaws above, in my opinion it still sucks.
+## Count the calls
 
-Eleanor PHP Library offers a super elegant solution:
-```phpclass Core extends Eleanor\Library
-{
-	/** @var null|Eleanor\Assign|\MySQLi */
-	public static null|Eleanor\Assign|\MySQLi $Db;
-}
+1. Open [the order report](http://[::1]:7727/1-delayed-object-creation/). The counter reads **0**. No database is required.
+2. Click **Open report**. Reading `$Report->count` creates the report. Reading `$Report->total` reuses it. The counter shows **0 → 1 → 1**.
+3. Click **Start over**. The next request binds a new report and leaves it unopened.
 
-\Eleanor\Assign::Bind(Core::$Db,fn()=>new \MySQLi('localhost','user','password','database'));
-```
-Variable `$Db` is wrapped in class `Core` just for super global availability. And now as you might guess, the `\MySQLi` object will be assigned to the static variable `Core::$Db` no sooner than it is truly needed.
+[index.php](index.php) records the counter after each step. [page.php](page.php) shows the results. Try adding a fourth amount to `[12,18,24]`. Which numbers change?
+
+## Open a MySQL connection
+
+Open [the connection example](http://[::1]:7727/1-delayed-object-creation/mysqli.php). In [mysqli.php](mysqli.php), `Core::$Db::class` returns `Eleanor\Assign` without opening a connection.
+
+To [request the server version](http://[::1]:7727/1-delayed-object-creation/mysqli.php?connect=1), enable `mysqli` and set `EPL_MYSQL_USER` in the environment before starting the server. Set `EPL_MYSQL_HOST`, `EPL_MYSQL_PORT` and `EPL_MYSQL_PASSWORD` if needed. The defaults are `localhost`, `3306` and an empty password.
+
+Reading `Core::$Db->server_version` opens the connection. A successful response shows `Eleanor\Assign`, the numeric server version and `mysqli` on separate lines. You can try [queries with EPL](../5-mysql/README.md) once you have a test database.

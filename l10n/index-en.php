@@ -1,0 +1,36 @@
+<?php
+return[
+	'title'=>'PHP examples',
+	'names'=>[
+		'0-hello-world/'=>'Hello, world!',
+		'1-delayed-object-creation/'=>'Create an object on demand',
+		'2-templates-engine/'=>'Template engine',
+		'3-localization/'=>'Programmable localization',
+		'4-cache/'=>'Cache',
+		'5-mysql/'=>'MySQL',
+		'6-error-handling/'=>'Error handling',
+		'7-cli/'=>'CLI',
+		'8-files/'=>'Files',
+		'9-totp/'=>'TOTP'
+	],
+	'text'=>'Text',
+	'overhead'=>'Load time',
+	'report'=>'Open report',
+	'report_init'=>'Before initialization',
+	'files'=>'Files',
+	'object'=>'Object',
+	'array'=>'Array',
+	'mixed'=>'Mixed sources',
+	'catalog'=>'Catalog views',
+	'content'=>'Content flow',
+	'vars'=>'Variables and chains',
+	'fruit'=>'Apples and oranges',
+	'ttl'=>'Expiration',
+	'backup'=>'Backup recovery',
+	'permanent'=>'Permanent recovery',
+	'sql'=>'SQL generation',
+	'console'=>'Run MySQL in the terminal',
+	'errors'=>'Diagnostic formats',
+	'enroll'=>'Enrollment and verification',
+	'tests'=>'Smoke and regression tests'
+];
